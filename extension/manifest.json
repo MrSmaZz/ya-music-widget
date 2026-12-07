@@ -1,16 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Я.Сердечко — виджет для лайков",
-  "version": "1.3.1",
+  "name": "Я.Сердечко — виджет лайков ",
+  "version": "1.3.2",
   "description": "Показывает статус лайка в Яндекс Музыке поверх всех окон",
   "icons": {
-    "16": "icons/icon16.png",
-    "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
   "content_scripts": [
     {
-      "matches": ["https://yandex.ru*"],
+      "matches": ["https://music.yandex.ru/*","https://music.yandex.by/*","https://music.yandex.com/*","https://music.yandex.kz/*","https://music.yandex.uz/*"],
       "js": ["content.js"]
     }
   ]
