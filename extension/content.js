@@ -1,19 +1,42 @@
 (() => {
   const LAUNCHER_ID = "ym-pip-launcher-btn";
   let isOpening = false;
-  let activeSync = null; // Ссылка на функцию обновления открытого виджета
+  let activeSync = null;
 
-  function addLauncher() {
-    if (document.getElementById(LAUNCHER_ID) || !document.body) return;
-    const btn = document.createElement("button");
-    btn.id = LAUNCHER_ID;
-    btn.textContent = "📌 Мини-виджет";
-    btn.style.cssText = "position:fixed;top:12px;right:180px;z-index:99999;background:#222;color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:16px;padding:6px 12px;font-size:12px;font-family:sans-serif;cursor:pointer;";
-    btn.onclick = openPipWidget;
-    document.body.appendChild(btn);
+  function isSiteDark() {
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
   }
 
-  // Единый лёгкий наблюдатель за перерисовкой разделов сайта (через requestAnimationFrame)
+  window.matchMedia?.("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    addLauncher();
+    if (activeSync) activeSync();
+  });
+
+  function styleLauncher(btn) {
+    const dark = isSiteDark();
+    btn.style.background = dark ? "#222" : "#fff";
+    btn.style.color = dark ? "#fff" : "#111";
+    btn.style.border = dark
+      ? "1px solid rgba(255,255,255,0.2)"
+      : "1px solid rgba(0,0,0,0.15)";
+    btn.style.boxShadow = dark ? "none" : "0 2px 6px rgba(0,0,0,0.08)";
+  }
+
+  function addLauncher() {
+    let btn = document.getElementById(LAUNCHER_ID);
+    if (!btn) {
+      if (!document.body) return;
+      btn = document.createElement("button");
+      btn.id = LAUNCHER_ID;
+      btn.textContent = "📌 Мини-виджет";
+      btn.style.cssText =
+        "position:fixed;top:12px;right:180px;z-index:99999;border-radius:16px;padding:6px 12px;font-size:12px;font-family:sans-serif;cursor:pointer;transition:background .2s,color .2s;";
+      btn.onclick = openPipWidget;
+      document.body.appendChild(btn);
+    }
+    styleLauncher(btn);
+  }
+
   let rafScheduled = false;
   const pageObserver = new MutationObserver(() => {
     if (rafScheduled) return;
@@ -21,11 +44,13 @@
     requestAnimationFrame(() => {
       rafScheduled = false;
       addLauncher();
-      // Если виджет открыт — проверяем, не сменился ли плеер при переходе между разделами
       if (activeSync) activeSync();
     });
   });
-  pageObserver.observe(document.documentElement, { childList: true, subtree: true });
+  pageObserver.observe(document.documentElement, {
+    childList: true,
+    subtree: true
+  });
   addLauncher();
 
   async function openPipWidget() {
@@ -46,39 +71,57 @@
     isOpening = false;
 
     const doc = pip.document;
-    doc.body.style.cssText = "margin:0;background:#141414;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;padding:6px 10px;height:100vh;box-sizing:border-box;user-select:none;gap:6px;";
+    doc.body.style.cssText =
+      "margin:0;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;padding:6px 10px;height:100vh;box-sizing:border-box;user-select:none;gap:6px;transition:background .2s,color .2s;";
 
     const infoBox = doc.createElement("div");
-    infoBox.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:2px;overflow:hidden;";
+    infoBox.style.cssText =
+      "display:flex;flex-direction:column;align-items:center;gap:2px;overflow:hidden;";
 
     const artistEl = doc.createElement("div");
-    artistEl.style.cssText = "font-size:11px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:rgba(255,255,255,0.6);";
+    artistEl.style.cssText =
+      "font-size:11px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;";
 
     const titleEl = doc.createElement("div");
-    titleEl.style.cssText = "font-size:12px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:rgba(255,255,255,0.95);";
+    titleEl.style.cssText =
+      "font-size:12px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;";
 
     infoBox.append(artistEl, titleEl);
 
     const controls = doc.createElement("div");
     controls.style.cssText = "display:flex;align-items:center;justify-content:space-evenly;";
 
-    function makeBtn(title, text, offsetY) {
+    function makeBtn(title, text) {
       const b = doc.createElement("button");
       b.type = "button";
       b.title = title;
       b.setAttribute("aria-label", title);
-      b.style.cssText = "background:rgba(255,255,255,0.08);color:#fff;border:none;border-radius:50%;width:34px;height:34px;font-size:16px;line-height:1;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;";
+      b.style.cssText =
+        "border:none;border-radius:50%;width:34px;height:34px;font-size:16px;line-height:1;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s;";
       const span = doc.createElement("span");
       span.textContent = text;
-      span.style.transform = `translateY(${offsetY}px)`;
+      span.style.display = "inline-block";
       b.appendChild(span);
       return b;
     }
 
-    const dislikeBtn = makeBtn("Не нравится", "👎", 0);
-    const playBtn = makeBtn("Пауза / Воспроизведение", "▶", -1);
-    const nextBtn = makeBtn("Следующая песня", "⏭", -1);
-    const likeBtn = makeBtn("Нравится", "🤍", 0);
+    const dislikeBtn = makeBtn("Не нравится", "👎");
+    const playBtn = makeBtn("Пауза / Воспроизведение", "▶");
+    const nextBtn = makeBtn("Следующая песня", "⏭");
+    const likeBtn = makeBtn("Нравится", "🤍");
+
+    nextBtn.firstElementChild.style.transform = "translateY(-1px)";
+
+    function applyTheme(dark) {
+      doc.body.style.background = dark ? "#141414" : "#f2f2f2";
+      doc.body.style.color = dark ? "#fff" : "#000";
+      artistEl.style.color = dark ? "rgba(255,255,255,0.6)" : "rgba(0,0,0,0.55)";
+      titleEl.style.color = dark ? "rgba(255,255,255,0.95)" : "rgba(0,0,0,0.9)";
+      for (const b of [dislikeBtn, playBtn, nextBtn, likeBtn]) {
+        b.style.background = dark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)";
+        b.style.color = dark ? "#fff" : "#000";
+      }
+    }
 
     controls.append(dislikeBtn, playBtn, nextBtn, likeBtn);
     doc.body.append(infoBox, controls);
@@ -158,6 +201,7 @@
       if (!activeSync) return;
       ensureObserver();
 
+      const dark = isSiteDark();
       const meta = navigator.mediaSession?.metadata;
       const artist = meta?.artist || "";
       const title = meta?.title || "Яндекс Музыка";
@@ -170,15 +214,20 @@
 
       const isPlaying = navigator.mediaSession?.playbackState === "playing" || Boolean(findControl(NAMES.pause));
 
-      const stateKey = `${artist}|${title}|${isLiked}|${isPlaying}`;
+      const stateKey = `${dark}|${artist}|${title}|${isLiked}|${isPlaying}`;
       if (stateKey === lastState) return;
       lastState = stateKey;
+
+      applyTheme(dark);
 
       artistEl.textContent = artist;
       artistEl.style.display = artist ? "block" : "none";
       titleEl.textContent = title;
       likeBtn.firstElementChild.textContent = isLiked ? "❤️" : "🤍";
-      playBtn.firstElementChild.textContent = isPlaying ? "⏸" : "▶";
+
+      const playSpan = playBtn.firstElementChild;
+      playSpan.textContent = isPlaying ? "⏸" : "▶";
+      playSpan.style.transform = isPlaying ? "translate(0px, -1px)" : "translate(1px, 1px)";
     }
 
     activeSync = sync;
