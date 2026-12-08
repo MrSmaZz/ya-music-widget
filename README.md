@@ -9,6 +9,8 @@
 **Я.Сердечко** решает эту проблему: расширение открывает компактное плавающее окно поверх всех окон (на базе **Document Picture-in-Picture API**), где сразу видно:
 - **Стоит ли уже лайк (❤️ / 🤍)** — и позволяет поставить лайк или дизлайк в один клик, не сворачивая игру.
 - **Исполнителя и название трека**, а также кнопки **«Пауза / Воспроизведение»** и **«Следующий трек»**.
+- **Автоматическая тёмная и светлая тема** — виджет сам подстраивается под системную тему оформления Windows / браузера.
+
 
 ### Лайфхак для игр с Microsoft PowerToys
 С помощью утилиты **Grab And Move** в **Microsoft PowerToys** (удерживая клавишу `Win` + левая кнопка мыши) можно сдвинуть верхнюю часть виджета с текстом за верхний край монитора — поверх игры останется только аккуратная полоска из 4 кнопок (`👎 ⏸ ⏭ ❤️`).
@@ -31,6 +33,8 @@ When listening to Yandex Music ("My Vibe") while gaming or working, **you can't 
 **Ya.Heart** solves this by creating an always-on-top mini-player via the **Document Picture-in-Picture API**:
 - **Instant Like status (❤️ / 🤍)** — see right away if a song is already liked, or hit **Like / Dislike** in one click without leaving your game.
 - **Artist & track title**, plus **Play / Pause** and **Next track** controls.
+- **Automatic Dark & Light theme** — the widget seamlessly adapts to your Windows / browser system theme settings.
+
 
 ### Gaming Tip with Microsoft PowerToys
 With **Grab And Move** enabled in **Microsoft PowerToys** (hold `Win` + Left Mouse Button), you can slide the upper text area just past the top edge of your monitor — leaving only a sleek 4-button control bar (`👎 ⏸ ⏭ ❤️`) floating over your game.
