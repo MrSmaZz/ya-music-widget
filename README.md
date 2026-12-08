@@ -18,7 +18,9 @@
 2. Откройте в браузере страницу расширений: `chrome://extensions/` (или `browser://extensions/`).
 3. Включите **«Режим разработчика»** (переключатель в правом верхнем углу).
 4. Нажмите **«Загрузить распакованное расширение»** и выберите папку **`extension`** внутри распакованного архива.
-5. Откройте [Яндекс Музыку](https://yandex.ru) и нажмите кнопку **«📌 Мини-виджет»** в верхней панели.
+5. Откройте [Яндекс Музыку]https://music.yandex.ru/) и нажмите кнопку **«📌 Мини-виджет»** в верхней панели:
+
+   <img src="assets/button.jpg" width="159" alt="Кнопка Мини-виджет">
 
 ---
 
@@ -38,5 +40,9 @@ With **Grab And Move** enabled in **Microsoft PowerToys** (hold `Win` + Left Mou
 2. Open your browser's extensions page: `chrome://extensions/` (or `browser://extensions/`).
 3. Enable **Developer mode** (toggle in the top-right corner).
 4. Click **Load unpacked** and select the **`extension`** folder inside the extracted archive.
-5. Open [Yandex Music](https://yandex.ru) and click **«📌 Мини-виджет»** in the top bar.
+5. Open [Yandex Music](https://music.yandex.com/) and click **«📌 Мини-виджет»** in the top bar.
 
+
+|              Свернутая тёмная тема / Dark Theme              |                  Светлая тема / Light Theme                   |
+| :----------------------------------------------------------: | :-----------------------------------------------------------: |
+| <img src="assets/preview2.jpg" width="320" alt="Dark Theme"> | <img src="assets/wpreview.jpg" width="320" alt="Light Theme"> |
