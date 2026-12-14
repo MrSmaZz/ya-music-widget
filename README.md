@@ -50,3 +50,6 @@ With **Grab And Move** enabled in **Microsoft PowerToys** (hold `Win` + Left Mou
 |              Свернутая тёмная тема / Dark Theme              |                  Светлая тема / Light Theme                   |
 | :----------------------------------------------------------: | :-----------------------------------------------------------: |
 | <img src="assets/preview2.jpg" width="320" alt="Dark Theme"> | <img src="assets/wpreview.jpg" width="320" alt="Light Theme"> |
+## License
+
+MIT License — free to use and modify.
